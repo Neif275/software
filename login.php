@@ -1,5 +1,5 @@
 <?php
-// checking for minimum PHP version
+// Este archivo es parte de Simple PHP Login, un sistema de inicio de sesión facil de usar.
 if (version_compare(PHP_VERSION, '5.3.7', '<')) {
     exit("Sorry, Simple PHP Login does not run on a PHP version smaller than 5.3.7 !");
 } else if (version_compare(PHP_VERSION, '5.5.0', '<')) {
@@ -8,25 +8,24 @@ if (version_compare(PHP_VERSION, '5.3.7', '<')) {
     require_once("libraries/password_compatibility_library.php");
 }
 
-// include the configs / constants for the database connection
+// incluye las configuraciones/constantes para la conexion a la base de datos.
 require_once("config/db.php");
 
-// load the login class
+// carga la clase de login
 require_once("classes/Login.php");
 
-// create a login object. when this object is created, it will do all login/logout stuff automatically
-// so this single line handles the entire login process. in consequence, you can simply ...
+// crea un objeto de inicio de sesion. Al crearse, este objeto gestionara automaticamente el inicio y cierre de sesion.
 $login = new Login();
 
-// ... ask if we are logged in here:
+// prueba si el usuario esta logueado. Si esta logueado, muestra la vista de "usted esta logueado". Si no esta logueado, muestra el formulario de login.:
 if ($login->isUserLoggedIn() == true) {
-    // the user is logged in. you can do whatever you want here.
-    // for demonstration purposes, we simply show the "you are logged in" view.
+    // el usuario esta logueado. Muestra la vista de "usted esta logueado".
+    // Puedes hacer lo que quieras aqui. Por ejemplo, mostrar un mensaje de bienvenida, un enlace para cerrar sesion, etc.
    header("location: stock.php");
 
 } else {
-    // the user is not logged in. you can do whatever you want here.
-    // for demonstration purposes, we simply show the "you are not logged in" view.
+    // el usuario no esta logueado. Muestra el formulario de login. Puedes hacer lo que quieras aqui.
+    // por ejemplo, mostrar el formulario de login.
     ?>
 	<!DOCTYPE html>
 <html lang="es">
@@ -46,7 +45,7 @@ if ($login->isUserLoggedIn() == true) {
             <p id="profile-name" class="profile-name-card"></p>
             <form method="post" accept-charset="utf-8" action="login.php" name="loginform" autocomplete="off" role="form" class="form-signin">
 			<?php
-				// show potential errors / feedback (from login object)
+				// muestra los errores o mensajes de exito
 				if (isset($login)) {
 					if ($login->errors) {
 						?>
